@@ -21,6 +21,9 @@ describe('latin build', () => {
     for (const convert of [latinSlugify, browserLatinSlugify]) {
       expect(convert('STRAẞE ýÝ ᴀ ₐ ①')).toBe('strasse-yy-a-a-1');
     }
+    for (const convert of [latinTransliterate, browserLatinTransliterate]) {
+      expect(convert('①②③⑩⓪')).toBe('123100');
+    }
   });
 
   it('omits non-Latin characters', () => {
