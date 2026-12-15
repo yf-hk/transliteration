@@ -343,6 +343,13 @@ describe('transliterate()', () => {
     it('should map the compatibility characters reported with capital sharp S', () => {
       expect(tr('ᴀ ₐ ①')).toBe('A a 1');
     });
+
+    it('should map circled digits instead of dropping them', () => {
+      expect(tr('①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳⓪')).toBe(
+        '12345678910111213141516171819200'
+      );
+      expect(tr('step ② of ③')).toBe('step 2 of 3');
+    });
   });
 
   describe('Replace with regex', () => {

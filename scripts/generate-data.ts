@@ -38,6 +38,22 @@ for (let high = 0; high <= 255; high++) {
   const chunk: (string | null)[] = [];
   for (let low = 0; low < json[high].length; low++) {
     let v = json[high][low];
+    // The source data maps most circled digits (②-⑳, ⓪) to '' even though
+    // ① maps to '1'. Their NFKD form is plain ASCII digits, so use it
+    // instead of dropping the digit entirely.
+    if (v === undefined || v === null || v === '') {
+      const char = String.fromCharCode((high << 8) + low);
+      const nfkd = char.normalize('NFKD');
+      const code = char.charCodeAt(0);
+      if (
+        code >= 0x2460 &&
+        code <= 0x24ea &&
+        NUMBER_REGEX.test(char) &&
+        ASCII_DIGITS_REGEX.test(nfkd)
+      ) {
+        v = nfkd;
+      }
+    }
     if (v === undefined || v === null) {
       chunk.push(null);
     } else {
